@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>CleanPro - Химчистка</title>
+<title>CleanPro | Химчистка</title>
 
 <style>
 
@@ -12,7 +13,8 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,
+    "SF Pro Display","Segoe UI",Arial,sans-serif;
 }
 
 body{
@@ -21,194 +23,288 @@ body{
 }
 
 
-/* Кнопка меню */
+/* MENU BUTTON */
 
 .menu-btn{
+
     position:fixed;
     top:20px;
     right:20px;
+
     width:55px;
     height:55px;
-    background:rgba(255,255,255,.8);
-    backdrop-filter:blur(10px);
+
+    border:0;
     border-radius:50%;
-    border:none;
-    font-size:28px;
-    cursor:pointer;
-    z-index:1001;
-}
 
+    background:rgba(255,255,255,.8);
 
+    backdrop-filter:blur(15px);
 
-/* Боковое меню */
+    font-size:26px;
 
-.side-menu{
-    position:fixed;
-    top:0;
-    right:-300px;
-    width:280px;
-    height:100%;
-    background:white;
-    padding:30px;
-    border-radius:30px 0 0 30px;
-    box-shadow:-10px 0 30px rgba(0,0,0,.2);
-    transition:.4s;
     z-index:1000;
+
 }
 
 
-.side-menu.active{
+
+/* SIDE MENU */
+
+.menu{
+
+    position:fixed;
+
+    top:0;
+    right:-320px;
+
+    width:300px;
+    height:100%;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:35px 0 0 35px;
+
+    box-shadow:-10px 0 40px #0003;
+
+    transition:.4s;
+
+    z-index:2000;
+
+}
+
+
+.menu.active{
+
     right:0;
+
 }
 
 
-.side-menu h2{
+.menu h2{
+
     color:#007aff;
+
     margin-bottom:30px;
+
 }
 
 
-.side-menu a{
+.menu a{
+
     display:block;
+
     text-decoration:none;
+
     color:#333;
+
     font-size:20px;
+
     padding:15px 0;
-    border-bottom:1px solid #eee;
+
 }
+
 
 
 .close{
+
     position:absolute;
-    top:20px;
+
     right:20px;
-    font-size:30px;
-    cursor:pointer;
+
+    top:15px;
+
+    font-size:35px;
+
 }
 
 
-
-/* Затемнение */
 
 .overlay{
+
     position:fixed;
+
     inset:0;
-    background:rgba(0,0,0,.35);
+
+    background:#0006;
+
     display:none;
-    z-index:999;
+
+    z-index:1500;
+
 }
+
 
 .overlay.active{
+
     display:block;
+
 }
 
 
 
-/* Главный экран */
+/* HERO */
+
 
 .hero{
-    background:linear-gradient(135deg,#007aff,#00c6ff);
+
+    background:
+    linear-gradient(135deg,#007aff,#00c6ff);
+
     color:white;
-    padding:80px 25px 60px;
+
+    padding:90px 25px 70px;
+
     text-align:center;
-    border-radius:0 0 35px 35px;
+
+    border-radius:0 0 40px 40px;
+
 }
 
 
 .hero h1{
-    font-size:38px;
+
+    font-size:42px;
+
     margin-bottom:15px;
+
 }
 
 
 .hero p{
+
     font-size:18px;
+
 }
 
 
 
-/* Контейнер */
+/* CONTENT */
+
 
 .container{
+
     padding:20px;
-    margin-top:-30px;
+
+    margin-top:-35px;
+
 }
 
 
 
-/* Карточки */
-
 .card{
+
     background:white;
+
     padding:25px;
-    border-radius:25px;
+
+    border-radius:30px;
+
     margin-bottom:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.08);
-    animation:show .5s ease;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+
 }
 
 
 .card h2{
+
     color:#007aff;
-    margin-bottom:10px;
+
+    margin-bottom:12px;
+
 }
 
 
 .card p{
+
     color:#555;
+
     line-height:1.5;
+
 }
 
 
 .price{
+
     margin-top:15px;
-    font-size:26px;
-    color:#34c759;
+
+    font-size:28px;
+
     font-weight:bold;
+
+    color:#34c759;
+
 }
 
 
 
-/* Кнопка связи */
+/* PAYMENT BUTTON */
 
-.contact{
-    position:fixed;
-    bottom:20px;
-    left:20px;
-    right:20px;
 
-    background:#007aff;
-    color:white;
+.pay{
+
+    display:block;
+
+    margin-top:20px;
+
+    padding:16px;
 
     text-align:center;
-    padding:18px;
 
-    border-radius:35px;
+    background:#34c759;
 
-    font-size:20px;
-    font-weight:bold;
+    color:white;
+
+    border-radius:30px;
 
     text-decoration:none;
 
-    box-shadow:0 10px 25px rgba(0,122,255,.4);
+    font-size:18px;
 
-    z-index:900;
+    font-weight:bold;
+
 }
 
 
 
-/* Анимация */
+/* BOTTOM CONTACT */
 
-@keyframes show{
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+
+.contact{
+
+    position:fixed;
+
+    bottom:20px;
+
+    left:20px;
+
+    right:20px;
+
+    padding:18px;
+
+    background:#007aff;
+
+    color:white;
+
+    text-align:center;
+
+    border-radius:35px;
+
+    text-decoration:none;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 10px 30px #007aff66;
+
 }
+
 
 
 </style>
@@ -219,128 +315,221 @@ body{
 <body>
 
 
-<!-- Кнопка меню -->
-
 <button class="menu-btn" onclick="openMenu()">
 ☰
 </button>
 
 
 
-<!-- Меню -->
-
-<div class="side-menu" id="menu">
+<div class="menu" id="menu">
 
 <div class="close" onclick="closeMenu()">
 ×
 </div>
 
-<h2>CleanPro</h2>
 
-<a href="#">🏠 Главная</a>
-<a href="#">🚗 Авто</a>
-<a href="#">🛋 Диваны</a>
-<a href="#">💰 Цены</a>
-<a href="#">📞 Контакты</a>
+<h2>
+✨ CleanPro
+</h2>
+
+
+<a href="#">
+🏠 Главная
+</a>
+
+
+<a href="#">
+🚗 Авто
+</a>
+
+
+<a href="#">
+🛋 Диваны
+</a>
+
+
+<a href="#">
+💰 Цены
+</a>
+
+
+<a href="#">
+📞 Контакты
+</a>
+
 
 </div>
 
 
+<div class="overlay" id="overlay"
+onclick="closeMenu()">
+</div>
 
-<div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
 
 
-<div class="hero">
+<section class="hero">
 
-<h1>✨ CleanPro</h1>
+<h1>
+CleanPro
+</h1>
 
 <p>
 Профессиональная химчистка мебели и автомобилей
 </p>
 
-</div>
+</section>
+
 
 
 
 <div class="container">
 
 
+
 <div class="card">
 
-<h2>🚗 Химчистка авто</h2>
+<h2>
+🚗 Авто салон
+</h2>
 
 <p>
-Сиденья, потолок, ковры, двери и полный салон автомобиля.
+Полная химчистка сидений,
+потолка и ковров автомобиля.
 </p>
 
+
 <div class="price">
-от 70€
+70€
 </div>
 
+
+<a class="pay"
+href="http://localhost:3000/pay?service=car">
+
+Оплатить авто
+
+</a>
+
+
 </div>
+
+
 
 
 
 <div class="card">
 
-<h2>🛋 Диваны</h2>
+<h2>
+🛋 Диван
+</h2>
 
 <p>
 Удаление пятен, запахов и глубокая очистка ткани.
 </p>
 
+
 <div class="price">
-от 50€
-</div>
-
-</div>
-
-
-
-<div class="card">
-
-<h2>⭐ Наши преимущества</h2>
-
-<p>
-✓ Выезд к клиенту<br>
-✓ Качественная химия<br>
-✓ Быстрая работа<br>
-✓ Доступные цены
-</p>
-
+50€
 </div>
 
 
+<a class="pay"
+href="http://localhost:3000/pay?service=sofa">
 
-<div class="card">
+Оплатить диван
 
-<h2>📞 Контакты</h2>
-
-<p>
-Напишите нам и мы рассчитаем стоимость.
-</p>
-
-</div>
-
-
-</div>
-
-
-
-<a class="contact" href="https://t.me/your_username">
-Связаться
 </a>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h2>
+🛏 Матрас
+</h2>
+
+
+<p>
+Чистка и дезинфекция матрасов.
+</p>
+
+
+<div class="price">
+30€
+</div>
+
+
+<a class="pay"
+href="http://localhost:3000/pay?service=mattress">
+
+Оплатить матрас
+
+</a>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h2>
+⭐ Почему мы
+</h2>
+
+
+<p>
+
+✓ Выезд к клиенту<br>
+✓ Профессиональная химия<br>
+✓ Быстрая работа<br>
+✓ Гарантия качества
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<a class="contact"
+href="https://wa.me/37100000000">
+
+Связаться
+
+</a>
+
+
 
 
 
 <script>
 
+
 function openMenu(){
 
-document.getElementById("menu").classList.add("active");
+document
+.getElementById("menu")
+.classList.add("active");
 
-document.getElementById("overlay").classList.add("active");
+
+document
+.getElementById("overlay")
+.classList.add("active");
 
 }
 
@@ -348,11 +537,17 @@ document.getElementById("overlay").classList.add("active");
 
 function closeMenu(){
 
-document.getElementById("menu").classList.remove("active");
+document
+.getElementById("menu")
+.classList.remove("active");
 
-document.getElementById("overlay").classList.remove("active");
+
+document
+.getElementById("overlay")
+.classList.remove("active");
 
 }
+
 
 </script>
 
