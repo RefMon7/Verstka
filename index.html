@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Химчистка мебели и авто</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(135deg,#0099ff,#0066cc);
+    color:white;
+    text-align:center;
+    padding:70px 20px;
+}
+
+header h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+header p{
+    font-size:20px;
+}
+
+section{
+    max-width:1000px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    width:280px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    color:#0077cc;
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:26px;
+    color:#00aa55;
+    margin-top:10px;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.contact-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#00b894;
+    color:white;
+    text-decoration:none;
+    padding:18px 40px;
+    border-radius:40px;
+    font-size:20px;
+    transition:.3s;
+}
+
+.contact-btn:hover{
+    background:#009970;
+    transform:scale(1.05);
+}
+
+#topBtn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    background:#0077cc;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Химчистка мебели и автомобилей</h1>
+<p>Профессиональная чистка диванов, матрасов и автомобильных сидений</p>
+</header>
+
+<section>
+
+<h2 style="text-align:center;margin-bottom:40px;">Наши услуги</h2>
+
+<div class="cards">
+
+<div class="card">
+<h2>Диваны</h2>
+<p>Удаление пятен, запахов и глубокая чистка.</p>
+<div class="price">от 50€</div>
+</div>
+
+<div class="card">
+<h2>Авто</h2>
+<p>Химчистка сидений и салона автомобиля.</p>
+<div class="price">от 20€</div>
+</div>
+
+<div class="card">
+<h2>Матрасы</h2>
+<p>Чистка и дезинфекция матрасов.</p>
+<div class="price">от 30€</div>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>Свяжитесь с нами</h2>
+<p>Работаем быстро и качественно.</p>
+
+<a class="contact-btn"
+href="https://t.me/your_username"
+target="_blank">
+Связаться
+</a>
+
+</footer>
+
+<button id="topBtn">↑</button>
+
+<script>
+
+const btn=document.getElementById("topBtn");
+
+window.onscroll=function(){
+if(document.body.scrollTop>200||document.documentElement.scrollTop>200){
+btn.style.display="block";
+}else{
+btn.style.display="none";
+}
+}
+
+btn.onclick=function(){
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+}
+
+</script>
+
+</body>
+</html>
