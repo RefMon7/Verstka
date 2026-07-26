@@ -3,186 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Химчистка мебели и авто</title>
+
+<title>CleanPro - Химчистка</title>
 
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
 
 body{
-    background:#f5f5f5;
-    color:#333;
+    background:#f2f2f7;
+    color:#111;
 }
 
-header{
-    background:linear-gradient(135deg,#0099ff,#0066cc);
+/* Главный экран */
+.hero{
+    background:linear-gradient(135deg,#007aff,#00c6ff);
     color:white;
+    padding:60px 25px;
     text-align:center;
-    padding:70px 20px;
+    border-radius:0 0 35px 35px;
 }
 
-header h1{
-    font-size:40px;
+.hero h1{
+    font-size:38px;
     margin-bottom:15px;
 }
 
-header p{
-    font-size:20px;
+.hero p{
+    font-size:18px;
 }
 
-section{
-    max-width:1000px;
-    margin:auto;
-    padding:50px 20px;
+
+/* Контейнер */
+
+.container{
+    padding:20px;
+    margin-top:-30px;
 }
 
-.cards{
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-    justify-content:center;
-}
+
+/* Карточки */
 
 .card{
     background:white;
     padding:25px;
-    width:280px;
-    border-radius:15px;
-    box-shadow:0 5px 15px rgba(0,0,0,.1);
-    text-align:center;
-    transition:.3s;
-}
-
-.card:hover{
-    transform:translateY(-8px);
+    border-radius:25px;
+    margin-bottom:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
 }
 
 .card h2{
-    color:#0077cc;
-    margin-bottom:15px;
+    color:#007aff;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#555;
+    line-height:1.5;
 }
 
 .price{
+    margin-top:15px;
     font-size:26px;
-    color:#00aa55;
-    margin-top:10px;
+    color:#34c759;
+    font-weight:bold;
 }
 
-footer{
-    background:#222;
-    color:white;
-    text-align:center;
-    padding:40px 20px;
-}
 
-.contact-btn{
-    display:inline-block;
-    margin-top:20px;
-    background:#00b894;
-    color:white;
-    text-decoration:none;
-    padding:18px 40px;
-    border-radius:40px;
-    font-size:20px;
-    transition:.3s;
-}
+/* Кнопка */
 
-.contact-btn:hover{
-    background:#009970;
-    transform:scale(1.05);
-}
-
-#topBtn{
+.contact{
     position:fixed;
-    bottom:25px;
-    right:25px;
-    width:55px;
-    height:55px;
-    border:none;
-    border-radius:50%;
-    background:#0077cc;
+    bottom:20px;
+    left:20px;
+    right:20px;
+
+    background:#007aff;
     color:white;
-    font-size:22px;
-    cursor:pointer;
-    display:none;
+
+    text-align:center;
+    padding:18px;
+
+    border-radius:35px;
+
+    font-size:20px;
+    font-weight:bold;
+
+    text-decoration:none;
+
+    box-shadow:0 10px 25px rgba(0,122,255,.4);
 }
+
+
+/* Анимация */
+
+.card{
+    animation:show .5s ease;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
 </style>
+
 </head>
 
 <body>
 
-<header>
-<h1>Химчистка мебели и автомобилей</h1>
-<p>Профессиональная чистка диванов, матрасов и автомобильных сидений</p>
-</header>
 
-<section>
+<div class="hero">
 
-<h2 style="text-align:center;margin-bottom:40px;">Наши услуги</h2>
+<h1>✨ CleanPro</h1>
 
-<div class="cards">
+<p>
+Профессиональная химчистка мебели и автомобилей
+</p>
+
+</div>
+
+
+<div class="container">
+
 
 <div class="card">
-<h2>Диваны</h2>
-<p>Удаление пятен, запахов и глубокая чистка.</p>
-<div class="price">от 50€</div>
+
+<h2>🚗 Химчистка авто</h2>
+
+<p>
+Сиденья, потолок, ковры, двери и полный салон автомобиля.
+</p>
+
+<div class="price">
+от 70€
 </div>
+
+</div>
+
+
 
 <div class="card">
-<h2>Авто</h2>
-<p>Химчистка сидений и салона автомобиля.</p>
-<div class="price">от 20€</div>
+
+<h2>🛋 Диваны</h2>
+
+<p>
+Удаление пятен, запахов и глубокая очистка ткани.
+</p>
+
+<div class="price">
+от 50€
 </div>
+
+</div>
+
+
 
 <div class="card">
-<h2>Матрасы</h2>
-<p>Чистка и дезинфекция матрасов.</p>
-<div class="price">от 30€</div>
-</div>
+
+<h2>⭐ Наши преимущества</h2>
+
+<p>
+✓ Выезд к клиенту<br>
+✓ Качественная химия<br>
+✓ Быстрая работа<br>
+✓ Доступные цены
+</p>
 
 </div>
 
-</section>
 
-<footer>
 
-<h2>Свяжитесь с нами</h2>
-<p>Работаем быстро и качественно.</p>
+<div class="card">
 
-<a class="contact-btn"
-href="https://t.me/your_username"
-target="_blank">
+<h2>📞 Контакты</h2>
+
+<p>
+Напишите нам и мы рассчитаем стоимость.
+</p>
+
+</div>
+
+
+</div>
+
+
+<a class="contact" href="https://t.me/your_username">
 Связаться
 </a>
 
-</footer>
 
-<button id="topBtn">↑</button>
-
-<script>
-
-const btn=document.getElementById("topBtn");
-
-window.onscroll=function(){
-if(document.body.scrollTop>200||document.documentElement.scrollTop>200){
-btn.style.display="block";
-}else{
-btn.style.display="none";
-}
-}
-
-btn.onclick=function(){
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
-}
-
-</script>
 
 </body>
 </html>
