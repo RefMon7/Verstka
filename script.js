@@ -1,4 +1,4 @@
-/* =========================================================
+                    /* =========================================================
    PROLINK — SCRIPT.JS
    ========================================================= */
 
@@ -2371,3 +2371,58 @@ function sideMenuAction(action) {
     }, 300);
 
 }
+
+/* =========================================================
+   INFO / ОБУЧЕНИЕ
+   ========================================================= */
+
+function openInfoModal() {
+
+    const modal = document.getElementById("infoModal");
+
+    if (!modal) return;
+
+    modal.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function closeInfoModal() {
+
+    const modal = document.getElementById("infoModal");
+
+    if (!modal) return;
+
+    modal.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+
+// Закрытие при нажатии на фон
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const infoModal = document.getElementById("infoModal");
+
+    if (infoModal) {
+
+        infoModal.addEventListener("click", function(event) {
+
+            if (event.target === infoModal) {
+                closeInfoModal();
+            }
+
+        });
+
+    }
+
+});
+
+
+
+
+
