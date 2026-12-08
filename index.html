@@ -27,6 +27,13 @@
     </button>
 
     <div id="userMenu"></div>
+    
+    <button
+    class="btn btn-info"
+    onclick="openInfoModal()"
+>
+    ⓘ Инфо
+</button>
 
     <button
         class="menu-toggle"
@@ -540,6 +547,188 @@
 
 </div>
 
+
+
+
+<!-- INFO / ОБУЧЕНИЕ -->
+
+<div class="modal" id="infoModal">
+
+    <div class="modal-box info-box">
+
+        <button
+
+            class="modal-close"
+
+            onclick="closeInfoModal()"
+
+        >
+
+            ×
+
+        </button>
+
+        <div class="info-heading">
+
+            <div class="info-icon">ⓘ</div>
+
+            <h2>Добро пожаловать в ProLink!</h2>
+
+            <p>
+
+                Небольшое руководство по использованию сайта.
+
+            </p>
+
+        </div>
+
+        <div class="info-item">
+
+            <div class="info-number">01</div>
+
+            <div>
+
+                <h3>Поиск специалистов</h3>
+
+                <p>
+
+                    На главной странице находится каталог специалистов.
+
+                    Нажми «Найти специалиста», чтобы перейти к анкетам.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="info-item">
+
+            <div class="info-number">02</div>
+
+            <div>
+
+                <h3>Фильтры и поиск</h3>
+
+                <p>
+
+                    Используй поиск по имени, профессии или навыкам.
+
+                    Также можно выбрать категорию и указать город.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="info-item">
+
+            <div class="info-number">03</div>
+
+            <div>
+
+                <h3>Регистрация и вход</h3>
+
+                <p>
+
+                    Чтобы создать собственную анкету, нажми «Войти»
+
+                    и зарегистрируй аккаунт.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="info-item">
+
+            <div class="info-number">04</div>
+
+            <div>
+
+                <h3>Создание анкеты</h3>
+
+                <p>
+
+                    Укажи своё имя, профессию, категорию, город
+
+                    и расскажи о своих услугах и опыте.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="info-item">
+
+            <div class="info-number">05</div>
+
+            <div>
+
+                <h3>Фотография и контакты</h3>
+
+                <p>
+
+                    Добавь фотографию, навыки, стоимость услуг,
+
+                    номер телефона и Telegram, чтобы клиенты
+
+                    могли с тобой связаться.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="info-item">
+
+            <div class="info-number">06</div>
+
+            <div>
+
+                <h3>Просмотр анкет</h3>
+
+                <p>
+
+                    Нажми «Смотреть» на понравившейся анкете,
+
+                    чтобы узнать больше о специалисте и найти
+
+                    его контактные данные.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="info-bottom">
+
+            <strong>ProLink</strong>
+
+            <p>Находи клиентов. Развивайся. Становись заметнее!</p>
+
+        </div>
+
+        <button
+
+            class="btn btn-primary form-submit"
+
+            onclick="closeInfoModal()"
+
+        >
+
+            Всё понятно!
+
+        </button>
+
+    </div>
+
+</div>
 
 <script src="script.js"></script>
 
