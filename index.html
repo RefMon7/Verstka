@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProLink — каталог специалистов</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo" onclick="scrollToTop()">
+            Pro<span>Link</span>
+        </div>
+
+        <div class="header-actions">
+
+    <button
+        class="btn btn-light"
+        onclick="scrollToProfiles()"
+    >
+        Найти специалиста
+    </button>
+
+    <div id="userMenu"></div>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        onclick="toggleSideMenu()"
+        aria-label="Открыть меню"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+</div>
+
+
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-inner">
+        <h1>
+            Найди специалиста<br>
+            <span>для любой задачи</span>
+        </h1>
+
+        <p>
+            Создавай свою анкету, рассказывай о себе,
+            своих навыках и услугах. Будь заметнее
+            и находи новых клиентов.
+        </p>
+    </div>
+</section>
+
+<div class="search-box">
+
+    <input
+        id="searchInput"
+        class="input"
+        type="text"
+        placeholder="🔎 Имя, профессия, навык..."
+        oninput="renderProfiles()"
+    >
+
+    <select
+        id="categoryFilter"
+        class="select"
+        onchange="renderProfiles()"
+    >
+        <option value="">Все категории</option>
+        <option value="Фотограф">📸 Фотограф</option>
+        <option value="Программист">💻 Программист</option>
+        <option value="Грузоперевозки">🚚 Грузоперевозки</option>
+        <option value="Дизайнер">🎨 Дизайнер</option>
+        <option value="Строительство">🔨 Строительство</option>
+        <option value="Маркетинг">📱 Маркетинг</option>
+        <option value="Видео">🎥 Видео</option>
+        <option value="Образование">🎓 Образование</option>
+        <option value="Другое">⭐ Другое</option>
+    </select>
+
+    <input
+        id="cityFilter"
+        class="input"
+        type="text"
+        placeholder="📍 Город"
+        oninput="renderProfiles()"
+    >
+
+    <button class="btn btn-primary" onclick="resetFilters()">
+        Сбросить
+    </button>
+
+</div>
+
+<main class="container" id="profilesSection">
+
+    <div class="section-header">
+        <h2>Специалисты</h2>
+        <div class="counter" id="counter"></div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="empty" id="empty">
+        <div class="empty-icon">🔍</div>
+        <h3>Ничего не найдено</h3>
+        <p>Попробуйте изменить параметры поиска.</p>
+    </div>
+
+</main>
+
+<!-- MOBILE SIDE MENU -->
+
+
+
+
+<div
+    class="side-overlay"
+    id="sideOverlay"
+    onclick="closeSideMenu()"
+></div>
+
+
+<aside
+    class="side-menu"
+    id="sideMenu"
+>
+
+    <div class="side-menu-header">
+
+        <div class="side-logo">
+            Pro<span>Link</span>
+        </div>
+
+        <button
+            class="side-close"
+            onclick="closeSideMenu()"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <div class="side-menu-content">
+
+        <button
+            class="side-menu-item"
+            onclick="sideMenuAction(scrollToTop)"
+        >
+            <span>🏠</span>
+            <strong>Главная</strong>
+        </button>
+
+
+        <button
+            class="side-menu-item"
+            onclick="sideMenuAction(scrollToProfiles)"
+        >
+            <span>🔎</span>
+            <strong>Найти специалиста</strong>
+        </button>
+
+
+        <button
+            class="side-menu-item create"
+            onclick="sideMenuAction(openCreateModal)"
+        >
+            <span>➕</span>
+            <strong>Создать анкету</strong>
+        </button>
+
+
+        <button
+            class="side-menu-item"
+            onclick="sideMenuAction(openMyProfile)"
+        >
+            <span>👤</span>
+            <strong>Мой профиль</strong>
+        </button>
+
+    </div>
+
+
+    <div class="side-menu-footer">
+
+        <div class="side-menu-version">
+            ProLink © 2026
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<footer>
+    ProLink © 2026 — каталог специалистов
+</footer>
+<!-- AUTH MODAL -->
+
+<div class="modal" id="authModal">
+
+    <div class="modal-box auth-box">
+
+        <button
+            class="modal-close"
+            onclick="closeAuthModal()"
+        >
+            ×
+        </button>
+
+        <h2 class="modal-title" id="authTitle">
+            Вход
+        </h2>
+
+        <!-- LOGIN -->
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>Логин</label>
+
+                <input
+                    id="loginUsername"
+                    class="input"
+                    type="text"
+                    required
+                    autocomplete="username"
+                    placeholder="Введите логин"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Пароль</label>
+
+                <input
+                    id="loginPassword"
+                    class="input"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Введите пароль"
+                >
+            </div>
+
+            <button
+                class="btn btn-primary form-submit"
+                type="submit"
+            >
+                Войти
+            </button>
+
+            <p class="auth-switch">
+                Нет аккаунта?
+
+                <button
+                    type="button"
+                    onclick="showRegister()"
+                >
+                    Зарегистрироваться
+                </button>
+            </p>
+
+        </form>
+
+
+        <!-- REGISTER -->
+
+        <form
+            id="registerForm"
+            style="display:none"
+        >
+
+            <div class="form-group">
+                <label>Логин</label>
+
+                <input
+                    id="registerUsername"
+                    class="input"
+                    type="text"
+                    required
+                    autocomplete="username"
+                    placeholder="Придумайте логин"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Пароль</label>
+
+                <input
+                    id="registerPassword"
+                    class="input"
+                    type="password"
+                    required
+                    autocomplete="new-password"
+                    placeholder="Минимум 6 символов"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Повторите пароль</label>
+
+                <input
+                    id="registerPassword2"
+                    class="input"
+                    type="password"
+                    required
+                    autocomplete="new-password"
+                    placeholder="Повторите пароль"
+                >
+            </div>
+
+            <button
+                class="btn btn-primary form-submit"
+                type="submit"
+            >
+                Зарегистрироваться
+            </button>
+
+            <p class="auth-switch">
+                Уже есть аккаунт?
+
+                <button
+                    type="button"
+                    onclick="showLogin()"
+                >
+                    Войти
+                </button>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- CREATE MODAL -->
+
+<div class="modal" id="createModal">
+
+    <div class="modal-box">
+
+        <button class="modal-close" onclick="closeCreateModal()">×</button>
+
+        <h2 class="modal-title">Создать анкету</h2>
+
+        <form id="profileForm">
+
+            <div
+                class="photo-upload"
+                onclick="document.getElementById('photoInput').click()"
+            >
+                <div>📷</div>
+
+                <strong>Загрузить фотографию</strong>
+
+                <p class="photo-hint">
+                    Нажмите, чтобы выбрать изображение
+                </p>
+
+                <img
+                    id="photoPreview"
+                    class="photo-preview"
+                    alt="Предпросмотр"
+                >
+
+                <input
+                    id="photoInput"
+                    type="file"
+                    accept="image/*"
+                    style="display:none"
+                    onchange="previewPhoto(event)"
+                >
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Имя *</label>
+
+                    <input
+                        id="name"
+                        class="input"
+                        required
+                        placeholder="Например: Алексей"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Профессия *</label>
+
+                    <input
+                        id="profession"
+                        class="input"
+                        required
+                        placeholder="Например: Веб-разработчик"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Категория *</label>
+
+                    <select
+                        id="category"
+                        class="select"
+                        required
+                    >
+                        <option value="">Выберите категорию</option>
+                        <option value="Фотограф">📸 Фотограф</option>
+                        <option value="Программист">💻 Программист</option>
+                        <option value="Грузоперевозки">🚚 Грузоперевозки</option>
+                        <option value="Дизайнер">🎨 Дизайнер</option>
+                        <option value="Строительство">🔨 Строительство</option>
+                        <option value="Маркетинг">📱 Маркетинг</option>
+                        <option value="Видео">🎥 Видео</option>
+                        <option value="Образование">🎓 Образование</option>
+                        <option value="Другое">⭐ Другое</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Город *</label>
+
+                    <input
+                        id="city"
+                        class="input"
+                        required
+                        placeholder="Например: Рига"
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label>О себе *</label>
+
+                    <textarea
+                        id="description"
+                        class="input textarea"
+                        required
+                        placeholder="Расскажите о себе, своём опыте и деятельности..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <label>Навыки</label>
+
+                    <input
+                        id="skills"
+                        class="input"
+                        placeholder="Например: Photoshop, Python, съёмка, монтаж"
+                    >
+
+                    <small class="form-hint">
+                        Разделяйте навыки запятыми
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label>Опыт работы</label>
+
+                    <input
+                        id="experience"
+                        class="input"
+                        placeholder="Например: 5 лет"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Стоимость услуг</label>
+
+                    <input
+                        id="price"
+                        class="input"
+                        placeholder="Например: от 50 €"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Телефон</label>
+
+                    <input
+                        id="phone"
+                        class="input"
+                        placeholder="+371 ..."
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Telegram</label>
+
+                    <input
+                        id="telegram"
+                        class="input"
+                        placeholder="@username"
+                    >
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-primary form-submit"
+                type="submit"
+            >
+                Опубликовать анкету
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- PROFILE MODAL -->
+
+<div class="modal" id="profileModal">
+
+    <div class="modal-box">
+
+        <button
+            class="modal-close"
+            onclick="closeProfileModal()"
+        >
+            ×
+        </button>
+
+        <div id="profileDetails"></div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
