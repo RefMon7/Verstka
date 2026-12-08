@@ -2195,7 +2195,7 @@ function setupKeyboard() {
             if (
                 event.key === "Escape"
             ) {
-
+                closeInfoModal();
                 closeAuthModal();
 
                 closeCreateModal();
