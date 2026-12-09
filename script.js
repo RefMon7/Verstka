@@ -406,6 +406,43 @@ function handleCreateProfile() {
 }
 
 
+
+function updateSideMenuCreateButton() {
+
+    const button = document.querySelector(
+        ".side-menu-item.create"
+    );
+
+    if (!button) return;
+
+    const user = getCurrentUser();
+    const profiles = getProfiles();
+
+    const existingProfile = user
+        ? profiles.find(
+            profile =>
+                Number(profile.userId) === Number(user.id)
+        )
+        : null;
+
+    if (existingProfile) {
+
+        button.innerHTML = `
+            <span>✏️</span>
+            <strong>Редактировать анкету</strong>
+        `;
+
+    } else {
+
+        button.innerHTML = `
+            <span>➕</span>
+            <strong>Создать анкету</strong>
+        `;
+
+    }
+}
+
+
 /* =========================================================
    REGISTER
    ========================================================= */
@@ -658,6 +695,8 @@ function logout() {
    ========================================================= */
 
 function updateUserMenu() {
+    
+    updateSideMenuCreateButton();
 
     const menu =
         document.getElementById("userMenu");
@@ -1368,7 +1407,7 @@ function openCreateModal() {
         openEditProfile(existingProfile.id);
         return;
     }
-
+    updateSideMenuCreateButton();
     editingProfileId = null;
     selectedImage = "";
 
