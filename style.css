@@ -1249,3 +1249,36 @@ footer {
     }
 
 }
+
+
+
+/* Кнопки управления анкетой */
+
+.card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card-footer button {
+    flex: 1 1 100px;
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.card-footer button:first-child {
+    flex-basis: 100%;
+}
+
+/* На маленьких экранах */
+
+@media (max-width: 600px) {
+    .card-footer button {
+        flex: 1 1 0;
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+}
+
