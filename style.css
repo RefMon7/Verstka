@@ -1252,33 +1252,39 @@ footer {
 
 
 
+
 /* Кнопки управления анкетой */
 
 .card-footer {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
+    width: 100%;
 }
 
 .card-footer button {
-    flex: 1 1 100px;
+    width: 100%;
     min-width: 0;
-    padding: 10px 8px;
+    padding: 11px 5px;
     font-size: 12px;
-    white-space: nowrap;
+    white-space: normal;
+    border-radius: 9px;
 }
 
 .card-footer button:first-child {
-    flex-basis: 100%;
+    grid-column: 1 / -1;
 }
 
-/* На маленьких экранах */
+/* Мобильная версия */
 
 @media (max-width: 600px) {
+    .card-footer {
+        grid-template-columns: 1fr 1fr;
+    }
+
     .card-footer button {
-        flex: 1 1 0;
         font-size: 12px;
-        padding: 10px 5px;
+        padding: 10px 4px;
     }
 }
 
