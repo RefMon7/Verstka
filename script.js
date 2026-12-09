@@ -407,6 +407,7 @@ function handleCreateProfile() {
 
 
 
+
 function updateSideMenuCreateButton() {
 
     const button = document.querySelector(
@@ -432,6 +433,12 @@ function updateSideMenuCreateButton() {
             <strong>Редактировать анкету</strong>
         `;
 
+        button.onclick = function() {
+            sideMenuAction(() => {
+                openEditProfile(existingProfile.id);
+            });
+        };
+
     } else {
 
         button.innerHTML = `
@@ -439,8 +446,13 @@ function updateSideMenuCreateButton() {
             <strong>Создать анкету</strong>
         `;
 
+        button.onclick = function() {
+            sideMenuAction(handleCreateProfile);
+        };
+
     }
 }
+
 
 
 /* =========================================================
@@ -1735,7 +1747,9 @@ function createProfile(event) {
 
     closeCreateModal();
 
-    renderProfiles();
+renderProfiles();
+
+updateUserMenu();
 
     document.getElementById("profilesSection").scrollIntoView({
         behavior: "smooth"
@@ -1833,7 +1847,7 @@ function deleteProfile(id) {
 
 
     renderProfiles();
-
+updateUserMenu();
 
     alert(
         "Анкета удалена."
