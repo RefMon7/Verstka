@@ -990,18 +990,27 @@ function renderProfiles() {
                             Смотреть
                         </button>
 
-                        ${
-                            isOwner
-                                ? `
-                                    <button
-                                        class="btn btn-light"
-                                        onclick="deleteProfile(${profile.id})"
-                                    >
-                                        Удалить
-                                    </button>
-                                `
-                                : ""
-                        }
+                        
+${
+    isOwner
+        ? `
+            <button
+                class="btn btn-light"
+                onclick="openEditProfile(${profile.id})"
+            >
+                ✏️ Редактировать
+            </button>
+
+            <button
+                class="btn btn-light"
+                onclick="deleteProfile(${profile.id})"
+            >
+                🗑 Удалить
+            </button>
+        `
+        : ""
+}
+
 
                     </div>
 
@@ -1338,41 +1347,110 @@ function closeProfileModal() {
    CREATE PROFILE MODAL
    ========================================================= */
 
+
 function openCreateModal() {
 
-    const user =
-        getCurrentUser();
-
+    const user = getCurrentUser();
 
     if (!user) {
-
         openAuthModal();
-
-        return;
-
-    }
-
-
-    const modal =
-        document.getElementById(
-            "createModal"
-        );
-
-
-    if (!modal) {
         return;
     }
 
+    const profiles = getProfiles();
 
-    modal.classList.add(
-        "active"
+    const existingProfile = profiles.find(
+        profile =>
+            Number(profile.userId) === Number(user.id)
     );
 
+    if (existingProfile) {
+        openEditProfile(existingProfile.id);
+        return;
+    }
 
-    document.body.style.overflow =
-        "hidden";
+    editingProfileId = null;
+    selectedImage = "";
 
+    const form = document.getElementById("profileForm");
+    if (form) form.reset();
+
+    document.getElementById("photoPreview").style.display = "none";
+
+    document.querySelector("#createModal .modal-title").textContent =
+        "Создать анкету";
+
+    document.querySelector("#profileForm button[type='submit']").textContent =
+        "Опубликовать анкету";
+
+    document.getElementById("createModal").classList.add("active");
+    document.body.style.overflow = "hidden";
 }
+
+
+
+function openEditProfile(id) {
+
+    const user = getCurrentUser();
+
+    if (!user) {
+        openAuthModal();
+        return;
+    }
+
+    const profiles = getProfiles();
+
+    const profile = profiles.find(
+        p => Number(p.id) === Number(id)
+    );
+
+    if (!profile) {
+        alert("Анкета не найдена.");
+        return;
+    }
+
+    if (Number(profile.userId) !== Number(user.id)) {
+        alert("Вы можете редактировать только свою анкету.");
+        return;
+    }
+
+    editingProfileId = profile.id;
+
+    document.getElementById("name").value = profile.name || "";
+    document.getElementById("profession").value = profile.profession || "";
+    document.getElementById("category").value = profile.category || "";
+    document.getElementById("city").value = profile.city || "";
+    document.getElementById("description").value = profile.description || "";
+    document.getElementById("skills").value =
+        Array.isArray(profile.skills) ? profile.skills.join(", ") : "";
+    document.getElementById("experience").value = profile.experience || "";
+    document.getElementById("price").value = profile.price || "";
+    document.getElementById("phone").value = profile.phone || "";
+    document.getElementById("telegram").value = profile.telegram || "";
+
+    selectedImage = profile.image || "";
+
+    const preview = document.getElementById("photoPreview");
+
+    if (selectedImage) {
+        preview.src = selectedImage;
+        preview.style.display = "block";
+    } else {
+        preview.src = "";
+        preview.style.display = "none";
+    }
+
+    document.querySelector("#createModal .modal-title").textContent =
+        "Редактировать анкету";
+
+    document.querySelector("#profileForm button[type='submit']").textContent =
+        "Сохранить изменения";
+
+    document.getElementById("createModal").classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
 
 
 function closeCreateModal() {
@@ -1402,7 +1480,7 @@ function closeCreateModal() {
 /* =========================================================
    PHOTO UPLOAD
    ========================================================= */
-
+let editingProfileId = null;
 let selectedImage = "";
 
 
@@ -1491,278 +1569,140 @@ function createProfile(event) {
 
     event.preventDefault();
 
-
-    const currentUser =
-        getCurrentUser();
-
+    const currentUser = getCurrentUser();
 
     if (!currentUser) {
-
-        closeCreateModal();
-
         openAuthModal();
-
         return;
-
     }
 
-
-    const name =
-        document
-            .getElementById("name")
-            .value
-            .trim();
-
-
-    const profession =
-        document
-            .getElementById("profession")
-            .value
-            .trim();
-
-
-    const category =
-        document
-            .getElementById("category")
-            .value;
-
-
-    const city =
-        document
-            .getElementById("city")
-            .value
-            .trim();
-
-
-    const description =
-        document
-            .getElementById("description")
-            .value
-            .trim();
-
-
-    const skillsValue =
-        document
-            .getElementById("skills")
-            .value;
-
-
-    const skills =
-        skillsValue
-            .split(",")
-            .map(
-                item =>
-                    item.trim()
-            )
-            .filter(Boolean);
-
-
-    const experience =
-        document
-            .getElementById("experience")
-            .value
-            .trim();
-
-
-    const price =
-        document
-            .getElementById("price")
-            .value
-            .trim();
-
-
-    const phone =
-        document
-            .getElementById("phone")
-            .value
-            .trim();
-
-
-    const telegram =
-        document
-            .getElementById("telegram")
-            .value
-            .trim();
-
-
-    if (!name) {
-
-        alert(
-            "Введите имя."
-        );
-
-        return;
-
-    }
-
-
-    if (!profession) {
-
-        alert(
-            "Введите профессию."
-        );
-
-        return;
-
-    }
-
-
-    if (!category) {
-
-        alert(
-            "Выберите категорию."
-        );
-
-        return;
-
-    }
-
-
-    if (!city) {
-
-        alert(
-            "Введите город."
-        );
-
-        return;
-
-    }
-
-
-    if (!description) {
-
-        alert(
-            "Расскажите о себе."
-        );
-
-        return;
-
-    }
-
-
-    const profile = {
-
-        id: Date.now(),
-
-        userId:
-            currentUser.id,
-
-        name,
-
-        profession,
-
-        category,
-
-        city,
-
-        description,
-
-        skills,
-
-        experience,
-
-        price,
-
-        phone,
-
-        telegram,
-
-        image:
-            selectedImage ||
-            "https://placehold.co/800x600?text=No+Photo"
-
-    };
-
-
-    const profiles =
-        getProfiles();
-
-
-    profiles.unshift(
-        profile
+    const profiles = getProfiles();
+
+    // Проверяем существующую анкету аккаунта
+    const existingProfile = profiles.find(
+        p => Number(p.userId) === Number(currentUser.id)
     );
 
-
-    const saved =
-        saveProfiles(
-            profiles
-        );
-
-
-    if (!saved) {
+    // Если создаём новую анкету, но одна уже есть
+    if (!editingProfileId && existingProfile) {
+        alert("У вас уже есть анкета. Вы можете её редактировать.");
+        openEditProfile(existingProfile.id);
         return;
     }
 
+    // Если редактируем, проверяем владельца
+    if (editingProfileId) {
 
-    /* Очищаем форму */
-
-    const form =
-        document.getElementById(
-            "profileForm"
+        const profileToEdit = profiles.find(
+            p => Number(p.id) === Number(editingProfileId)
         );
 
-
-    if (form) {
-        form.reset();
+        if (
+            !profileToEdit ||
+            Number(profileToEdit.userId) !== Number(currentUser.id)
+        ) {
+            alert("Вы не можете редактировать эту анкету.");
+            return;
+        }
     }
 
+    const name = document.getElementById("name").value.trim();
+    const profession = document.getElementById("profession").value.trim();
+    const category = document.getElementById("category").value;
+    const city = document.getElementById("city").value.trim();
+    const description = document.getElementById("description").value.trim();
 
-    selectedImage =
-        "";
+    const skills = document.getElementById("skills").value
+        .split(",")
+        .map(item => item.trim())
+        .filter(Boolean);
 
+    const experience = document.getElementById("experience").value.trim();
+    const price = document.getElementById("price").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const telegram = document.getElementById("telegram").value.trim();
 
-    const preview =
-        document.getElementById(
-            "photoPreview"
-        );
-
-
-    if (preview) {
-
-        preview.src = "";
-
-        preview.style.display =
-            "none";
-
+    if (!name || !profession || !category || !city || !description) {
+        alert("Заполните все обязательные поля.");
+        return;
     }
 
+    const profileData = {
+        userId: currentUser.id,
+        name,
+        profession,
+        category,
+        city,
+        description,
+        skills,
+        experience,
+        price,
+        phone,
+        telegram,
+        image: selectedImage || "https://placehold.co/800x600?text=No+Photo"
+    };
 
-    const photoInput =
-        document.getElementById(
-            "photoInput"
-        );
+    if (editingProfileId) {
 
+        // Обновляем существующую анкету
+        const updatedProfiles = profiles.map(profile => {
 
-    if (photoInput) {
-        photoInput.value = "";
+            if (Number(profile.id) === Number(editingProfileId)) {
+                return {
+                    ...profile,
+                    ...profileData
+                };
+            }
+
+            return profile;
+        });
+
+        if (!saveProfiles(updatedProfiles)) return;
+
+        alert("Анкета успешно обновлена!");
+
+    } else {
+
+        // Создаём новую анкету
+        const newProfile = {
+            id: Date.now(),
+            ...profileData
+        };
+
+        profiles.unshift(newProfile);
+
+        if (!saveProfiles(profiles)) return;
+
+        alert("Анкета успешно опубликована!");
     }
 
+    editingProfileId = null;
+    selectedImage = "";
+
+    const form = document.getElementById("profileForm");
+    if (form) form.reset();
+
+    const preview = document.getElementById("photoPreview");
+    preview.src = "";
+    preview.style.display = "none";
+
+    document.getElementById("photoInput").value = "";
+
+    document.querySelector("#createModal .modal-title").textContent =
+        "Создать анкету";
+
+    document.querySelector("#profileForm button[type='submit']").textContent =
+        "Опубликовать анкету";
 
     closeCreateModal();
 
     renderProfiles();
 
-
-    const profilesSection =
-        document.getElementById(
-            "profilesSection"
-        );
-
-
-    if (profilesSection) {
-
-        profilesSection.scrollIntoView({
-            behavior: "smooth"
-        });
-
-    }
-
-
-    alert(
-        "Анкета успешно опубликована!"
-    );
-
+    document.getElementById("profilesSection").scrollIntoView({
+        behavior: "smooth"
+    });
 }
+
 
 
 /* =========================================================
