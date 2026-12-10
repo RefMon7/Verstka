@@ -706,51 +706,59 @@ function logout() {
    USER MENU
    ========================================================= */
 
+
 function updateUserMenu() {
-    
+
     updateSideMenuCreateButton();
 
-    const menu =
-        document.getElementById("userMenu");
+    const menu = document.getElementById("userMenu");
 
-    if (!menu) {
-        return;
-    }
+    if (!menu) return;
 
-    const user =
-        getCurrentUser();
+    const user = getCurrentUser();
 
     if (!user) {
 
         menu.innerHTML = `
-
             <button
                 class="btn btn-primary"
                 onclick="openAuthModal()"
             >
                 Войти
             </button>
-
         `;
 
         return;
     }
 
+    const profiles = getProfiles();
+
+    const existingProfile = profiles.find(
+        profile =>
+            Number(profile.userId) === Number(user.id)
+    );
+
     menu.innerHTML = `
 
-        <div
-            style="
-                display:flex;
-                align-items:center;
-                gap:8px;
-            "
-        >
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:8px;
+        ">
 
             <button
                 class="btn btn-primary"
-                onclick="openCreateModal()"
+                onclick="${
+                    existingProfile
+                        ? `openEditProfile(${existingProfile.id})`
+                        : "openCreateModal()"
+                }"
             >
-                + Создать анкету
+                ${
+                    existingProfile
+                        ? "✏️ Редактировать анкету"
+                        : "+ Создать анкету"
+                }
             </button>
 
             <button
@@ -773,6 +781,7 @@ function updateUserMenu() {
 
     `;
 }
+
 
 
 
