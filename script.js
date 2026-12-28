@@ -583,6 +583,7 @@ function registerUser(event) {
     closeAuthModal();
 
     updateUserMenu();
+    renderTopUsers();
 
 
     alert(
@@ -2283,6 +2284,7 @@ function initProLink() {
     setupKeyboard();
 
     setupForms();
+    renderTopUsers();
 
 }
 
@@ -2400,6 +2402,99 @@ function closeInfoModal() {
     modal.classList.remove("active");
 
     document.body.style.overflow = "";
+
+}
+
+/* =========================================================
+   TOP 100 USERS
+   ========================================================= */
+
+function renderTopUsers() {
+
+    const users = getUsers().slice(0, 100);
+
+    const list = document.getElementById("topUsersList");
+    const counter = document.getElementById("topUsersCounter");
+
+    if (!list) return;
+
+    if (counter) {
+        counter.textContent = `${users.length} / 100`;
+    }
+
+    if (users.length === 0) {
+        list.innerHTML = `
+            <div class="top-users-empty">
+                Пока нет зарегистрированных пользователей.
+            </div>
+        `;
+        return;
+    }
+
+    const profiles = getProfiles();
+
+    list.innerHTML = users.map((user, index) => {
+
+        const profile = profiles.find(
+            p => Number(p.userId) === Number(user.id)
+        );
+
+        return `
+            <div class="top-user-card">
+
+                <div class="top-user-number">
+                    ${index + 1}
+                </div>
+
+                <div class="top-user-info">
+
+                    <strong>
+                        ${escapeHTML(user.username)}
+                    </strong>
+
+                    <span>
+                        ${profile
+                            ? escapeHTML(profile.profession)
+                            : "Участник ProLink"
+                        }
+                    </span>
+
+                </div>
+
+                ${
+                    profile
+                        ? `
+                            <button
+                                class="btn btn-primary"
+                                onclick="openProfile(${Number(profile.id)})"
+                            >
+                                Смотреть
+                            </button>
+                        `
+                        : `
+                            <span class="top-user-status">
+                                Без анкеты
+                            </span>
+                        `
+                }
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+function scrollToTopUsers() {
+
+    const section = document.getElementById("topUsersSection");
+
+    if (!section) return;
+
+    section.scrollIntoView({
+        behavior: "smooth"
+    });
 
 }
 
