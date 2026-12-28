@@ -26,6 +26,12 @@
         Найти специалиста
     </button>
 
+   
+
+    <button class="btn btn-light" onclick="scrollToTopUsers()">
+    🏆 ТОП-100
+</button>
+
     <div id="userMenu"></div>
     
     <button
@@ -125,6 +131,21 @@
 
 </main>
 
+<section class="container top-users-section" id="topUsersSection">
+
+    <div class="section-header">
+        <h2>🏆 ТОП-100 первых пользователей</h2>
+        <div class="counter" id="topUsersCounter"></div>
+    </div>
+
+    <p class="top-users-description">
+        Первые 100 зарегистрированных участников ProLink.
+    </p>
+
+    <div id="topUsersList" class="top-users-list"></div>
+
+</section>
+
 <!-- MOBILE SIDE MENU -->
 
 
@@ -176,6 +197,14 @@
             <span>🔎</span>
             <strong>Найти специалиста</strong>
         </button>
+
+         <button
+    class="side-menu-item"
+    onclick="sideMenuAction(scrollToTopUsers)"
+>
+    <span>🏆</span>
+    <strong>ТОП-100 пользователей</strong>
+</button>
 
 
         <button
