@@ -1,4 +1,4 @@
-/* ============================================================
+                /* ============================================================
    PROLINK — COMPLETE PREMIUM REDESIGN
    Modern Professional Marketplace
    ============================================================ */
@@ -1678,4 +1678,17 @@ textarea:focus-visible {
     .top-user-card .btn {
         display: block !important;
     }
+}
+@media screen and (max-width: 768px) {
+
+    /* Скрываем кнопку «Найти специалиста» в верхней панели */
+    .header .find-specialist-btn {
+        display: none !important;
+    }
+
+    /* Показываем пункт «Топ 100» в мобильном меню */
+    .mobile-menu .top-100 {
+        display: flex !important;
+    }
+
 }
