@@ -605,7 +605,7 @@ footer {
     }
 
     #userMenu .btn-primary::after {
-        content: "+ РђРЅРєРµС‚Р°";
+        content: "+ Анкета";
         font-size: 12px;
     }
 }
@@ -1253,7 +1253,7 @@ footer {
 
 
 
-/* РљРЅРѕРїРєРё СѓРїСЂР°РІР»РµРЅРёСЏ Р°РЅРєРµС‚РѕР№ */
+/* Кнопки управления анкетой */
 
 .card-footer {
     display: grid;
@@ -1275,7 +1275,7 @@ footer {
     grid-column: 1 / -1;
 }
 
-/* РњРѕР±РёР»СЊРЅР°СЏ РІРµСЂСЃРёСЏ */
+/* Мобильная версия */
 
 @media (max-width: 600px) {
     .card-footer {
