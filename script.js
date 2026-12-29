@@ -1642,6 +1642,14 @@ function createProfile(event) {
         openAuthModal();
         return;
     }
+    
+    // Запрещаем создание новой анкеты без PRO
+// Редактирование существующей анкеты остаётся доступным
+if (!editingProfileId && !isProActive()) {
+    closeCreateModal();
+    openSubscription();
+    return;
+}
 
     const profiles = getProfiles();
 
