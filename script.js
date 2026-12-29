@@ -2520,6 +2520,72 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
+// Подписка ProfyGo PRO
 
+function openSubscription() {
+    document.getElementById("subscriptionModal").style.display = "flex";
+}
+
+function closeSubscription() {
+    document.getElementById("subscriptionModal").style.display = "none";
+}
+
+function activateSubscription() {
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if (!user) {
+        alert("Сначала войдите в свой аккаунт.");
+        return;
+    }
+
+    const expirationDate = new Date();
+    expirationDate.setDate(expirationDate.getDate() + 30);
+
+    const subscription = {
+        active: true,
+        price: 9.99,
+        startDate: new Date().toISOString(),
+        expirationDate: expirationDate.toISOString()
+    };
+
+    localStorage.setItem(
+        "subscription_" + user.email,
+        JSON.stringify(subscription)
+    );
+
+    document.getElementById("subscriptionMessage").textContent =
+        "Подписка PRO активирована на 30 дней!";
+
+    updateSubscriptionStatus();
+}
+
+function updateSubscriptionStatus() {
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+
+    if (!user) return;
+
+    const subscription = JSON.parse(
+        localStorage.getItem("subscription_" + user.email)
+    );
+
+    if (!subscription) return;
+
+    const expirationDate = new Date(subscription.expirationDate);
+
+    if (expirationDate <= new Date()) {
+        subscription.active = false;
+
+        localStorage.setItem(
+            "subscription_" + user.email,
+            JSON.stringify(subscription)
+        );
+
+        return;
+    }
+
+    console.log("Подписка PRO активна до:", expirationDate.toLocaleDateString());
+}
+
+document.addEventListener("DOMContentLoaded", updateSubscriptionStatus);
 
 
