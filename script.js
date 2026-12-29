@@ -1429,6 +1429,12 @@ function openCreateModal() {
         openEditProfile(existingProfile.id);
         return;
     }
+    
+    // Новую анкету можно создать только с PRO
+if (!isProActive()) {
+    openSubscription();
+    return;
+}
     updateSideMenuCreateButton();
     editingProfileId = null;
     selectedImage = "";
