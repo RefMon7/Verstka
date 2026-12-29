@@ -763,5 +763,31 @@
 
 <script src="script.js"></script>
 
+<!-- Подписка PRO -->
+<div id="subscriptionModal" class="modal">
+    <div class="modal-content subscription-box">
+        <span class="close" onclick="closeSubscription()">&times;</span>
+
+        <h2>Подписка ProfyGo PRO</h2>
+
+        <div class="subscription-price">
+            9,99 € <span>/ 30 дней</span>
+        </div>
+
+        <ul>
+            <li>✓ Статус PRO в профиле</li>
+            <li>✓ Повышенное доверие клиентов</li>
+            <li>✓ Продвижение анкеты</li>
+            <li>✓ Подписка на 30 дней</li>
+        </ul>
+
+        <button onclick="activateSubscription()" class="subscribe-btn">
+            Оформить подписку
+        </button>
+
+        <p id="subscriptionMessage"></p>
+    </div>
+</div>
+
 </body>
 </html>
