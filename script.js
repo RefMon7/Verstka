@@ -2589,3 +2589,100 @@ function updateSubscriptionStatus() {
 document.addEventListener("DOMContentLoaded", updateSubscriptionStatus);
 
 
+// =====================================
+// PRO SUBSCRIPTION — 30 DAYS
+// =====================================
+
+const PRO_PRICE = 9.99;
+const PRO_DURATION = 30 * 24 * 60 * 60 * 1000;
+
+function getCurrentProUser() {
+    const currentUser = JSON.parse(
+        localStorage.getItem("prolink_current_user") || "null"
+    );
+
+    if (!currentUser || !currentUser.id) {
+        return null;
+    }
+
+    const users = JSON.parse(
+        localStorage.getItem("prolink_users") || "[]"
+    );
+
+    return users.find(user => user.id === currentUser.id) || null;
+}
+
+function isProActive() {
+    const user = getCurrentProUser();
+
+    if (!user || !user.proExpiresAt) {
+        return false;
+    }
+
+    return Date.now() < user.proExpiresAt;
+}
+
+function openSubscription() {
+    const modal = document.getElementById("subscriptionModal");
+
+    if (modal) {
+        modal.classList.add("active");
+    }
+}
+
+function closeSubscription() {
+    const modal = document.getElementById("subscriptionModal");
+
+    if (modal) {
+        modal.classList.remove("active");
+    }
+}
+
+function activateSubscription() {
+    const user = getCurrentProUser();
+
+    if (!user) {
+        alert("Сначала войдите в аккаунт!");
+        closeSubscription();
+
+        if (typeof openAuthModal === "function") {
+            openAuthModal();
+        }
+
+        return;
+    }
+
+    const users = JSON.parse(
+        localStorage.getItem("prolink_users") || "[]"
+    );
+
+    const userIndex = users.findIndex(
+        item => item.id === user.id
+    );
+
+    if (userIndex === -1) return;
+
+    const currentExpiry = Math.max(
+        Date.now(),
+        Number(users[userIndex].proExpiresAt) || 0
+    );
+
+    users[userIndex].proExpiresAt = currentExpiry + PRO_DURATION;
+
+    localStorage.setItem("prolink_users", JSON.stringify(users));
+
+    closeSubscription();
+
+    alert("Подписка PRO активирована на 30 дней!");
+
+    updateSubscriptionStatus();
+}
+
+function updateSubscriptionStatus() {
+    const button = document.querySelector(".subscribe-btn");
+
+    if (button && isProActive()) {
+        button.textContent = "PRO активен";
+    }
+}
+
